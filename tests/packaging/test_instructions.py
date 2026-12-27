@@ -124,6 +124,7 @@ class SkillContents(unittest.TestCase):
             "The acceptance criteria are a list in the plan",
             "drafted with a script, `NNN-checks.sh`, keeps it as its criteria",
             "wherever the plan goes, and runs from the worktree's root",
+            "Wording and counts of lines need none",
             "A comparison of the base and the tip over many inputs belongs to the repository",
             "about 400 lines",
             "listed as manual",

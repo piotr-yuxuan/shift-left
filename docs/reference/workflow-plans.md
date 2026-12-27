@@ -94,7 +94,7 @@ They are a list in the plan. No script is written for them.
 | Anything else that a command can check | One command, with the output that it should give |
 | What no command can check | Listed as manual, with the reason |
 
-- Wording and counts of lines are no criteria.
+- Wording and counts of lines need no criterion.
 - A comparison of the program at the base and at the tip over many inputs belongs to the
   repository, and serves every plan.
 - A plan drafted with a script, `NNN-checks.sh`, keeps it as its criteria. The script

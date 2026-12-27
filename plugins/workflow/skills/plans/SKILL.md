@@ -44,11 +44,11 @@ that `AGENTS.md` gives.
   makes both stale.
 - The acceptance criteria are a list in the plan; no script is written for them.
   Behaviour is checked by tests that the steps name, and anything else by one command
-  with the output that it should give; one that no command can check is listed as
-  manual, with why. Wording and counts of lines are no criteria. A comparison of the
-  base and the tip over many inputs belongs to the repository, and serves every plan. A
-  plan drafted with a script, `NNN-checks.sh`, keeps it as its criteria: it goes
-  wherever the plan goes, and runs from the worktree's root.
+  with the output that it should give. A criterion that no command can check is listed
+  as manual, with why. Wording and counts of lines need none. A comparison of the base
+  and the tip over many inputs belongs to the repository, and serves every plan. A plan
+  drafted with a script, `NNN-checks.sh`, keeps it as its criteria: it goes wherever the
+  plan goes, and runs from the worktree's root.
 - A plan may make one move on a concept whose code its change edits, when that
   concept does its job worse than what the move gives: retire it into another,
   existing or added, split it, or another move that `principles:concept-design`

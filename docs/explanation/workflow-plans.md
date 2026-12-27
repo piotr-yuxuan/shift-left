@@ -205,8 +205,8 @@ still refuse it.
 When several plans are approved to run one after another, only the next is drafted
 while one is built. A plan drafted far ahead has to be checked again each time an
 earlier one lands, and those checks cost more than drafting late. A minor finding still
-open after the review becomes a step of the next plan rather than the cause of another
-review.
+open after the review, but for a wrong behaviour, becomes a step of the next plan rather
+than the cause of another review.
 
 ## Why an agent given a task does only that task
 
