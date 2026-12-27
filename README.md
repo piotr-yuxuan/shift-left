@@ -10,7 +10,7 @@
 <img align="right" width="320" src="./docs/social-media-preview.png" alt="A shift key running leftward and chasing a bug">
 
 Small plugins that help a coding agent write code that would already pass review: design rules that it consults while
-it works, a reviewer that it can call on its own change, and a hook that keeps lint and complexity from getting worse.
+it works, a reviewer that it can call on its own change and a way to take a change from a plan to a merge.
 The skills are packaged both for Claude Code and for the open Agent Skills and Agent Plugins standards, which Codex,
 Cursor and GitHub Copilot read. Each plugin can be installed on its own.
 
@@ -21,11 +21,8 @@ Cursor and GitHub Copilot read. Each plugin can be installed on its own.
 | Plugin | What it gives the agent | Needs |
 |---|---|---|
 | [`principles`](plugins/principles) | Three skills: sixteen design rules for clear, maintainable, verifiable code, four guidelines against common LLM coding mistakes, and six moves on concepts. A read-only reviewer agent that checks a change against the first two | nothing |
-| [`quality-ratchet`](plugins/quality-ratchet) | A hook that runs Ruff after each Python edit and reports only the problems that the edit introduced | Python 3.14+, git, Ruff |
 | [`workflow`](plugins/workflow) | A skill for the life of a change: one plan, one branch and one worktree, an independent review, a merge only on your word | git |
-| [`learning`](plugins/learning) | A learning mode, started only by you, in which the agent teaches rather than does | nothing |
 | [`coordinator`](plugins/coordinator) | Scripts that record what reviews found and what workflow runs cost | Python 3.14+, git |
-| [`code-index`](plugins/code-index) | Hooks that give each linked git worktree a codegraph index of its own when an agent adds it or a session starts in it, and a skill that says how to query it | Python 3.10+, git 2.36+, codegraph |
 
 <details>
 <summary>More about each plugin</summary>
@@ -37,11 +34,6 @@ unify and specialize, tighten and loosen, each a trade-off, and reads them for c
 `workflow:plans` names it for a plan that makes a move on a concept. The agent `principles-reviewer` reviews one change
 against the first two skills in one bounded pass. Give it a plan with acceptance criteria and it checks the change
 against them too.
-
-**`quality-ratchet`.** After each edit of a Python file, it runs Ruff with the repository's own configuration, plus
-McCabe complexity and the bugbear rules, on the edited file and on its committed version, and reports the difference.
-A function already over the complexity threshold may not grow. It prefers the `.venv/bin/ruff` of the repository being
-edited to the `ruff` on `PATH`. In a new file, or outside git, every problem counts as introduced.
 
 **`workflow`.** The skill `plans`: small commits with fixed rules for their messages, a review by
 `principles-reviewer` where it is installed and otherwise in a fresh context, notes appended to the plan. A repository
@@ -61,22 +53,23 @@ two how-to guides, to [adopt it in a repository](docs/how-to/workflow-adopt-in-a
 [reference](docs/reference/workflow-plans.md); and an [explanation](docs/explanation/workflow-plans.md) of why it is
 the way it is.
 
-**`learning`.** The agent reserves the meaningful decision for you, teaches with worked examples, asks one question at
-a time and gives the least help that moves you forward. Start it with `/learning:learning-mode` in Claude Code, or
-`$learning:learning-mode` in Codex; the model never loads it of its own accord.
-
 **`coordinator`.** The skill `instrument` brings `findings.py`, which keeps the findings of the reviews of one plan in
 one JSON file checked against a schema, and `minutes.py`, which reads the wall and agent minutes of ended workflow runs
 from the records that Claude Code keeps. `codebook.md` defines the labels given to a finding afterwards.
 
-**`code-index`.** codegraph answers from the nearest index at or above a path, so a linked worktree inside the main
-worktree is answered as the main branch stands until it has an index of its own. Where you have indexed the main
-worktree and git ignores `.codegraph/`, a hook indexes each worktree that an agent adds, and tells the agent to query it
-by its path; another hook does the same when a session starts in one. Nothing happens at a removal: the ignored index
-leaves with the worktree. The skill `code-index` says how to query, and how to index by hand in another client.
-[How to give each worktree its own code index](docs/how-to/code-index-worktrees.md) sets it up.
-
 </details>
+
+Release 0.0.12 also holds `quality-ratchet`, `learning` and `code-index`, which are no longer maintained here. To remove
+one that you installed, uninstall it; then remove, where `install.sh` was used, the link to its skill, `learning-mode`
+or `code-index`, and its entry in the setting `chat.pluginLocations` of VS Code:
+
+```bash
+claude plugin uninstall <plugin>@shift-left
+```
+
+```bash
+rm ~/.agents/skills/<skill>
+```
 
 ## Light on context
 
@@ -90,10 +83,6 @@ An agent's context is its working memory, so nothing here is loaded in full up f
   question, only when a decision depends on it.
 - `concept-design` loads only when a plan or a change weighs a move on an existing concept.
 - The reviewer works in a context of its own and hands back only its findings.
-- The hooks run outside the model. The one of `quality-ratchet` reports only what an edit made worse; those of
-  `code-index` add one line to the context when a worktree is indexed, or when a session starts in a linked worktree
-  of an indexed repository.
-- The learning mode never loads unless you start it.
 
 ## Install in Claude Code
 
@@ -102,11 +91,8 @@ Add the marketplace, then install the plugins that you want:
 ```bash
 claude plugin marketplace add piotr-yuxuan/shift-left
 claude plugin install principles@shift-left
-claude plugin install quality-ratchet@shift-left
 claude plugin install workflow@shift-left
-claude plugin install learning@shift-left
 claude plugin install coordinator@shift-left
-claude plugin install code-index@shift-left
 ```
 
 `claude plugin update <plugin>@shift-left` takes a new release later. These commands record the marketplace and the
@@ -125,18 +111,18 @@ To try one plugin for one session, with nothing installed:
 claude --plugin-dir <clone>/plugins/principles
 ```
 
-If a hook gets in your way, disable its plugin, and enable it again later:
+To turn a plugin off, and on again later:
 
 ```bash
-claude plugin disable quality-ratchet@shift-left
-claude plugin enable quality-ratchet@shift-left
+claude plugin disable principles@shift-left
+claude plugin enable principles@shift-left
 ```
 
 </details>
 
 ## Codex, Cursor and GitHub Copilot
 
-`principles`, `workflow`, `learning`, `coordinator` and `code-index` each carry a `plugin.json` of the
+`principles`, `workflow` and `coordinator` each carry a `plugin.json` of the
 [Agent Plugins](https://agent-plugins.org/specification) standard, and their skills follow
 [Agent Skills](https://agentskills.io/specification), so each client can add them as its own documentation describes.
 `install.sh`, at the root of a clone, also links the skills and the shared instructions where Codex and VS Code read
@@ -183,10 +169,8 @@ Plugins, says that the client reads it; not yet tried here. *Not read*: its docu
 
 | | Claude Code | Codex | Cursor | GitHub Copilot in VS Code | GitHub Copilot CLI |
 |---|---|---|---|---|---|
-| The seven skills | tested, but `concept-design` not yet tried | tested for `principles`, through `install.sh`, but `concept-design` not yet tried; documented for the others | documented | documented | documented |
+| The five skills | tested, but `concept-design` not yet tried | tested for `principles`, through `install.sh`, but `concept-design` not yet tried; documented for the others | documented | documented | documented |
 | The reviewer agent of `principles` | tested | unknown | unknown | not read | not read |
-| The hook of `quality-ratchet` | tested | documented | unknown | documented; runs after every tool call there, not only after an edit | documented |
-| The hooks of `code-index` | documented | documented at a session start; unknown after a command | unknown | not read: with a root manifest, hooks come from `com.github.copilot/` | not read, for the same reason |
 | The shared instructions | tested | tested, through `install.sh` | unknown | unknown | unknown |
 
 Where the reviewer agent is not available, `workflow` asks for the review in a fresh context instead. `minutes.py` of
@@ -219,7 +203,7 @@ shift-left stands on other people's work. Its name comes from Larry Smith's shif
 guidelines were published by Jiayuan Zhang (forrestchang), derived from Andrej Karpathy's observations of coding with a language
 model, and copied unchanged. The six moves on concepts are Daniel Jackson's; the order in which a plan makes such a
 move follows Kent Beck; the documentation follows Daniele Procida's Diátaxis; each guide of `programming-principles`
-names the work it rests on; and the learning mode's techniques have research behind them, which the page names.
+names the work it rests on.
 [Sources](docs/reference/sources.md) lists every work, what shift-left takes from it, where, and where it departs from
 it, and says which rules rest on no published work, so that each rule can be checked against what it came from.
 

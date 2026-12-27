@@ -12,24 +12,12 @@
       "source": "./plugins/principles"
     },
     {
-      "name": "quality-ratchet",
-      "source": "./plugins/quality-ratchet"
-    },
-    {
       "name": "coordinator",
       "source": "./plugins/coordinator"
     },
     {
       "name": "workflow",
       "source": "./plugins/workflow"
-    },
-    {
-      "name": "learning",
-      "source": "./plugins/learning"
-    },
-    {
-      "name": "code-index",
-      "source": "./plugins/code-index"
     }
   ]
 }
