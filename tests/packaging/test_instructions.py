@@ -7,9 +7,10 @@ skill or an agent of a plugin as `<plugin>:<name>` between backticks, and each n
 repository: a skill, `plugins/<plugin>/skills/<name>/SKILL.md`, or an agent,
 `plugins/<plugin>/agents/<name>.md`, so that a rename leaves no name that leads nowhere. Among them
 is `workflow:plans`, which the file is to name. The file has at most 77 lines, and the
-skill `plans` at most 183. The first limit is the length of the file when plan 032 took the rules on
-two plugins out of it, on 2026-12-27, and the second that of `plans` when plan 026 added its rules
-on a move on a concept, on 2026-11-23, so that any further line is a decision.
+skill `plans` at most 191. The first limit is the length of the file when plan 032 took the rules on
+two plugins out of it, on 2026-12-27, and the second that of `plans` when plan 033 changed what ends
+a review and added a rule on what the project already decides, that same day, so that any further
+line is a decision.
 
 Those decisions also put rules in the file, and a cut made to keep it within its length must drop
 none unseen. Each of these is found by a phrase of it, in the text read with every run of blanks
@@ -25,8 +26,10 @@ length drops nothing unseen; it is read as the file is, with every run of blanks
 `plans` has its nine steps as the headings `## 1.` to `## 9.`, in that order, and holds the
 commands of steps 3 and 9, `reports back`, `without those skills` and the sentence by which whoever
 reviews checks each acceptance criterion; since plan 023, also a phrase of each of its rules on
-what a plan holds, its checks script, its critics, its review and chains of plans; since plan 026,
-phrases of each of its five rules on a move on a concept, in steps 1, 2, 4, 5 and 8.
+what a plan holds, its criteria, its critics, its review and chains of plans; since plan 026,
+phrases of each of its five rules on a move on a concept, in steps 1, 2, 4, 5 and 8; since plan
+033, phrases of its rules on a single round of critics, on what stops a review, and on what the
+project already decides elsewhere.
 """
 
 import re
@@ -61,7 +64,7 @@ class SharedRules(unittest.TestCase):
         self.assertLessEqual(len(TEXT.splitlines()), 77)
 
     def test_the_skill_that_the_file_is_to_name_keeps_within_its_length(self):
-        self.assertLessEqual(len(PLANS.splitlines()), 183)
+        self.assertLessEqual(len(PLANS.splitlines()), 191)
 
     def test_the_file_holds_a_phrase_of_each_rule_that_it_is_to_hold(self):
         text = " ".join(TEXT.split())
@@ -118,18 +121,26 @@ class SkillContents(unittest.TestCase):
             "reports back",
             "without those skills",
             "Whoever reviews also checks the change against each acceptance criterion",
-            "`NNN-checks.sh`",
+            "The acceptance criteria are a list in the plan",
+            "drafted with a script, `NNN-checks.sh`, keeps it as its criteria",
             "about 400 lines",
             "listed as manual",
             "The *evidence* lens",
-            "the checks and `NNN-checks.sh` again",
+            "independent critics, once",
+            "does not go to the critics again",
+            "Wording and counts of lines are no findings",
+            "the checks and the commands of the criteria again",
             "Name code by its symbol",
             "Take no count at the base",
-            "plan drafted without a script",
             "else one with both lenses",
-            "the plan and its script",
-            "given its latest output verbatim",
+            "decides what the project already decides elsewhere",
+            "what is left in two places",
+            "given their latest output verbatim",
             "after each fix",
+            "have the fixes reviewed, and only them",
+            "no number of rounds is set",
+            "When the second one still does, stop mending",
+            "Never merge a wrong behaviour",
             "Chains of plans",
             "Draft only the next plan",
             "goes back to the user",
