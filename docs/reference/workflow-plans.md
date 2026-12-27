@@ -24,7 +24,6 @@ The section "Workflow" of the repository's `AGENTS.md` sets them.
 | Whether git tracks plans | Step 3 reads it with `git check-ignore`; steps 3 and 7 act on it |
 | The checks | Step 4, after each fix, and step 6 |
 | The extra steps | Wherever the section puts them |
-| The number of review rounds | Step 5; three when the section does not say |
 
 The skill also names the base branch `main` in its commands.
 
@@ -33,10 +32,9 @@ The skill also names the base branch `main` in its commands.
 | What | Where |
 |---|---|
 | A plan | `docs/work/plans/NNN-slug.<ext>` |
-| Its acceptance criteria | `docs/work/plans/NNN-checks.sh`, beside the plan |
 | Its branch | `NNN-slug`, from `main` |
 | Its worktree | `.worktree/NNN-slug` in the primary checkout |
-| A plan that is merged, and its script | `docs/work/changelog/` |
+| A plan that is merged | `docs/work/changelog/` |
 
 `NNN` is one more than the highest number that `ls docs/work/*/` in the primary
 checkout, `git branch -a` and `git worktree list` show. A number is never reused.
@@ -58,10 +56,10 @@ They hold at every step:
 
 | Step | By | Where | Ends with |
 |---|---|---|---|
-| 1. Plan | The agent that talks with the user | `docs/work/plans/` of the primary checkout | The plan and its script |
-| 2. Approval | The agent that talks with the user, with critics for a substantial plan; the user approves | The session | The user's approval |
+| 1. Plan | The agent that talks with the user | `docs/work/plans/` of the primary checkout | The plan |
+| 2. Approval | The agent that talks with the user, with critics, once, for a substantial plan; the user approves | The session | The user's approval |
 | 3. Worktree | An agent | The primary checkout, then the worktree | The worktree and its branch; a tracked plan committed |
-| 4. Implement | An agent | The worktree | Commits that pass the checks; the latest output of the script |
+| 4. Implement | An agent | The worktree | Commits that pass the checks; the latest output of the criteria's commands |
 | 5. Review | An independent reviewer | The diff of the branch | Findings fixed, or kept for step 8 |
 | 6. Catch up | An agent | The worktree | `main` merged in, the checks run again |
 | 7. Record | An agent | The plan | Implementation notes; the plan moved right before the merge |
@@ -86,21 +84,27 @@ where the repository's plans have one. Once approved, the move is part of the re
 that each changed line traces to. Any other concept that the plan notices becomes a
 follow-up of step 7.
 
-## The acceptance script
+## The acceptance criteria
 
-`NNN-checks.sh` runs by its path from the worktree's root.
+They are a list in the plan. No script is written for them.
 
-- Each check exits non-zero and names itself when the plan is not met.
-- The plan lists the checks, one line each.
-- Behaviour is checked by tests that the steps name; the script runs them by name.
-- The repository's checks stay outside the script.
-- A criterion that no command can check is listed as manual, with the reason.
-- A plan drafted without a script keeps its criteria as written, in the script's stead.
+| A criterion on | Is |
+|---|---|
+| Behaviour | A test that the steps name |
+| Anything else that a command can check | One command, with the output that it should give |
+| What no command can check | Listed as manual, with the reason |
+
+- Wording and counts of lines are no criteria.
+- A comparison of the program at the base and at the tip over many inputs belongs to the
+  repository, and serves every plan.
+- A plan drafted with a script, `NNN-checks.sh`, keeps it as its criteria, beside the
+  plan wherever the plan goes.
 
 ## Critics
 
-Step 2 has a substantial plan checked by independent critics before the user approves
-it.
+Step 2 has a substantial plan checked by independent critics, once, before the user
+approves it. They do not read the revision: what it leaves uncertain goes to the user as
+a question, with the plan. Wording and counts of lines are no findings.
 
 | The plan | Critics |
 |---|---|
@@ -110,7 +114,7 @@ it.
 | Lens | What it checks |
 |---|---|
 | Evidence | Each claim about the code at the base; each list in the plan for completeness; that the steps pass the checks in their order |
-| Design | That the plan does its goal and no more, save a move on a concept that meets every condition set under "The plan", which it checks; that each decision holds against the principles and the repository's rules; that each check would fail were the plan not met |
+| Design | That the plan does its goal and no more, save a move on a concept that meets every condition set under "The plan", which it checks; that each decision holds against the principles and the repository's rules; that each criterion would fail were the plan not met |
 
 ## The worktree
 
@@ -123,13 +127,16 @@ git worktree add .worktree/NNN-slug -b NNN-slug main
 Before any edit, in the worktree, `git rev-parse --show-toplevel` prints the worktree
 and `git branch --show-current` prints `NNN-slug`.
 
-| `git check-ignore -q docs/work/plans/NNN-slug.<ext>` in the primary checkout | The plan and its script |
+| `git check-ignore -q docs/work/plans/NNN-slug.<ext>` in the primary checkout | The plan |
 |---|---|
-| Succeeds: the plans are ignored | Stay in the primary checkout, with the notes |
-| Fails: git tracks plans | Move into the worktree and are committed as the first commit of the branch |
+| Succeeds: the plans are ignored | Stays in the primary checkout, with its notes |
+| Fails: git tracks plans | Moves into the worktree and is committed as the first commit of the branch |
 
 ## Commits
 
+- Before a commit, the change is read once more for a type, a function, a list, a rule or
+  a constant that decides what the project already decides elsewhere. The two are joined,
+  or the last message says where both lie and why there are two.
 - Each commit passes the repository's checks.
 - Only the paths that changed are staged.
 - The title is in sentence case and the imperative, 50 characters at most.
@@ -146,8 +153,8 @@ and `git branch --show-current` prints `NNN-slug`.
   theirs, and so does a name read outside the repository, such as an option or a
   field of a format, unless a decision says how it changes.
 
-The checks and `NNN-checks.sh` run in full before step 5 and after each fix. Their
-latest output is kept, with its command.
+The checks run in full before step 5 and after each fix, and so does the command of each
+criterion. The latest output of these commands is kept, with the commands.
 
 ## Review
 
@@ -157,27 +164,37 @@ latest output is kept, with its command.
 | Another client | A fresh context that loads `principles:programming-principles` and `principles:karpathy-guidelines` |
 | Neither skill installed | A fresh context that checks the change against the intent |
 
-- The diff is `git diff main...HEAD`, without the plan and its script where git tracks
-  them.
+- The diff is `git diff main...HEAD`, without the plan where git tracks it.
 - The reviewer is given the base, the intent, and the plan's decisions, steps,
   acceptance criteria and what it leaves out. It opens the rest of the plan only where
   a finding depends on it.
-- It runs `NNN-checks.sh` once at the tip; a failing check is a finding. A reviewer that
-  may not run commands that write is given the latest output verbatim, with its command.
+- It runs the command of each criterion once at the tip; a failing one is a finding. A
+  reviewer that may not run commands that write is given their latest output verbatim,
+  with the commands.
 - It checks the change against each acceptance criterion, with at most three findings of
   its own.
 - It reads each commit of a declared move on a concept on its own, with
   `git log -p main..HEAD`, and checks that it changes no assertion and no behaviour. A
   breach is a finding over and above its three.
-- Blocking and major findings are fixed, and each fix is reviewed again, for at most
-  three rounds unless `AGENTS.md` says otherwise.
-- A serious finding still open after the last round goes to the user at step 8: one that
-  blocks, or shows a defect or an unmet criterion. It is never accepted silently.
+- Blocking and major findings are fixed. Then the fixes are reviewed, and only them: the
+  reviewer is given the diff since the last review, and the finding that each fix answers.
+
+| What a review of fixes finds | What follows |
+|---|---|
+| No wrong behaviour | The review ends |
+| A wrong behaviour, the first time | It is fixed, and the fix is reviewed |
+| A wrong behaviour, the second time | The fix is taken out, or its design decided again, and the user is told at step 8 |
+| Words, a commit title, a count or the form of a test | It is fixed without another review |
+
+- A wrong behaviour that the change brings in and that is known is never merged, unless
+  the user says so.
+- Any other serious finding still open goes to the user at step 8: one that blocks, or
+  shows a defect or an unmet criterion. It is never accepted silently.
 
 ## Catch up
 
 If `main` moved since the branch began, step 6 runs `git merge --no-edit main` in the
-worktree, then the checks and `NNN-checks.sh` again.
+worktree, then the checks and the commands of the criteria again.
 
 ## Implementation notes
 
@@ -185,16 +202,16 @@ Step 7 appends to the plan: what each step did, with its commits; decisions and 
 alternatives; deviations; test results; what was surprising or undocumented;
 limitations; follow-ups.
 
-Once the user confirms the merge, and right before it, the plan and its script move to
-`docs/work/changelog/`: by `git mv` and a commit in the worktree when git tracks them,
-by `mv` in the primary checkout otherwise.
+Once the user confirms the merge, and right before it, the plan moves to
+`docs/work/changelog/`: by `git mv` and a commit in the worktree when git tracks it, by
+`mv` in the primary checkout otherwise.
 
 ## Pre-merge summary
 
 Step 8 tells the user what changed and why, the assumptions, the trade-offs and the
-alternatives not taken, the tests run and their results, the limitations, the move on
-a concept, if any, with its commits, and the manual checks to make. Then it waits for
-the user's word.
+alternatives not taken, the tests run and their results, the limitations, what is left
+in two places, where both lie and why, the move on a concept, if any, with its commits,
+and the manual checks to make. Then it waits for the user's word.
 
 ## Merge
 
@@ -217,8 +234,8 @@ When the user approves several plans to be built one after another:
 - A plan that rests on behaviour not yet observed is preceded by a probe that observes
   it, and is revised to what the probe found.
 - A revision that changes a decision or a criterion goes back to the user, as at step 2.
-- A minor finding of the last round becomes a step of the next plan, recorded at step 7.
-  With no next plan, it is a follow-up of step 7.
+- A minor finding still open after the review becomes a step of the next plan, recorded at
+  step 7. With no next plan, it is a follow-up of step 7.
 
 ## See also
 

@@ -40,13 +40,11 @@ asks git whether a plan is ignored, and acts on the answer.
   /docs/work/
   ```
 
-  They then stay in the primary checkout, with their notes and checks scripts, and no
-  commit holds them.
+  They then stay in the primary checkout, with their notes, and no commit holds them.
 
 - If you want the plans in the history, leave `docs/work/plans/` and
-  `docs/work/changelog/` unignored. The agent then commits each plan and its script as
-  the first commit of its branch, and moves them to `docs/work/changelog/` with
-  `git mv` before the merge.
+  `docs/work/changelog/` unignored. The agent then commits each plan as the first commit
+  of its branch, and moves it to `docs/work/changelog/` with `git mv` before the merge.
 
 ## Ignore the worktrees
 
@@ -80,9 +78,6 @@ checks are <commands>; the extra steps are <only what is specific here>.
   an index, a version to keep in step, a file to classify. Leave out anything the skill
   already does. With none, write that there are none.
 
-If reviews should stop after a number of rounds other than three, say so in the same
-section.
-
 If the repository also has a `CLAUDE.md`, put the section there: Claude Code reads
 `AGENTS.md` only where no `CLAUDE.md` exists in the working directory or above it, as
 [`docs/harness-facts.md`](../harness-facts.md) records.
@@ -95,8 +90,7 @@ blocks every plan. Run each command on `main` and fix what fails before the firs
 ## Try it
 
 Commit the changes above, start a session in the repository and ask for a small change.
-The agent should write `docs/work/plans/001-<slug>.<ext>` and its `001-checks.sh`, then
-stop and ask for your approval. [How to steer a change from request to
+The agent should write `docs/work/plans/001-<slug>.<ext>`, then stop and ask for your approval. [How to steer a change from request to
 merge](workflow-steer-a-change.md) takes it from there.
 
 ## See also

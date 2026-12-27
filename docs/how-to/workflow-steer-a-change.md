@@ -13,26 +13,20 @@ asks instead of guessing: answer, and it carries on.
 
 ## Read the plan before you approve it
 
-The agent writes `docs/work/plans/NNN-slug.<ext>` in the primary checkout, with the
-acceptance criteria as a script beside it, `NNN-checks.sh`, and waits.
+The agent writes `docs/work/plans/NNN-slug.<ext>` in the primary checkout, with its
+acceptance criteria as a list, and waits.
 
 - Read the decisions, the steps, the acceptance criteria and what the plan leaves out.
   They are written to stand alone; the context and the evidence are in a section of
   their own.
-- To see that the criteria bite, run the script from the root of the primary checkout
-  before the work starts:
-
-  ```bash
-  bash docs/work/plans/NNN-checks.sh; echo "status $?"
-  ```
-
-  It should exit non-zero and name each check that the plan has yet to meet. This run
-  is a check of your own: the agent runs the script from the root of the worktree,
-  once there is one.
-
-- For a substantial plan, the agent has independent critics check it before it asks
-  you: two when the plan changes behaviour or a contract, one otherwise. If it judged
+- To see that a criterion bites, run its command from the root of the primary checkout
+  before the work starts. It should not give the output that the plan names, since
+  nothing is built yet. A criterion that passes already proves nothing: ask for another.
+- For a substantial plan, the agent has independent critics check it, once, before it
+  asks you: two when the plan changes behaviour or a contract, one otherwise. If it judged
   the plan too small for them and you want them, ask for them.
+- Answer the questions that come with the plan. They are what the critics or the revision
+  left uncertain, and nobody else will settle them.
 
 Ask for changes in plain words; the agent revises the plan and asks again. Then approve
 it in so many words, such as "Approved, build it." An approval counts only from you, in
@@ -52,8 +46,8 @@ git log --oneline main..NNN-slug
 
 When the work is reviewed, the agent tells you what changed and why, the assumptions,
 the trade-offs and the alternatives not taken, the tests run and their results, the
-limitations, the move on a concept, if any, with its commits, and the manual checks to
-make. Then it waits.
+limitations, what is left in two places, the move on a concept, if any, with its commits,
+and the manual checks to make. Then it waits.
 
 - Make the manual checks in the worktree, where the change is:
 
@@ -62,11 +56,13 @@ make. Then it waits.
   ```
 
 - Look for findings of the review that are still open. A serious one is never accepted
-  silently: the summary names it, and whether to merge with it is your decision.
+  silently: the summary names it, and whether to merge with it is your decision. No
+  number of rounds ends the review, so the summary also names a fix that was taken out
+  because it could not be made right.
 
 ## Confirm the merge, or hold it
 
-To merge, say so, such as "Merge it." The agent moves the plan and its script to
+To merge, say so, such as "Merge it." The agent moves the plan to
 `docs/work/changelog/`, merges the branch into `main` from the primary checkout with a
 merge commit `Merge plan NNN, ...`, then removes the worktree and the branch.
 
