@@ -49,9 +49,14 @@ The critics read with two lenses. The *evidence* lens asks whether each claim ab
 code is true at the base, whether each list is complete, and whether the steps can pass
 the checks in their order. The *design* lens asks whether the plan does its goal and no
 more, save a move on a concept that meets the conditions of step 1, and whether each
-check would fail were the plan not met. A plan that changes
+criterion would fail were the plan not met. A plan that changes
 behaviour or a contract gets one critic per lens, any other substantial plan one critic
 with both lenses, and a small plan none.
+
+They read it once. Critiques of a plan do not converge: a revision is a new text, in which
+a new reader finds new things, and the later rounds were seen to cost about twice as much
+for each wrong behaviour found, while most of what they found was about the text of the
+plan. What the revision leaves uncertain is a question, and it is the user's.
 
 Approval comes from the user, in the session, and never from an agent or a file. The
 skill says "the user" rather than "the owner" so that it reads the same to anyone who
@@ -61,7 +66,7 @@ A plan that rests on behaviour nobody has observed, of a client, a tool or a pla
 is preceded by a probe, and revised to what the probe found: plans and briefs had stated
 such behaviour wrongly before.
 
-## Why plans are short and the criteria are a script
+## Why plans are short and the criteria are a list
 
 Reviews took a large share of what a plan cost, and a reviewer reads the whole of what
 it is given. So a plan holds its decisions, steps, acceptance criteria and what it leaves out in
@@ -71,18 +76,22 @@ parts that stand alone, and the reviewer reads those parts only. The limit is "a
 A plan names code by its symbol and takes no count at the base, because a line number
 or a count goes stale at the next merge into `main`, while the plan is still in use.
 
-The acceptance criteria are commands, written with the plan and before the build. A
-check that the implementer writes after the work tends to re-run the evidence the
-implementer already chose; commands fixed in advance, and approved with the plan, are
-evidence that someone else chose. The script travels with the plan rather than living
-untracked in the worktree, because `git worktree remove` refuses to remove a worktree
-that holds an untracked file, unless forced.
+The acceptance criteria are named with the plan and before the build. A check that the
+implementer chooses after the work tends to re-run the evidence the implementer already
+has; tests and commands fixed in advance, and approved with the plan, are evidence that
+someone else chose.
+
+They were a script beside each plan for a time. When such a script failed on a finished
+branch it was nearly always the script that was wrong, over a renamed test or a text
+compared letter for letter, and a pass did not show that the behaviour was right. The part
+that earned its keep, the program compared at the base and at the tip over many inputs, was
+written again for each plan. It belongs to the repository, once.
 
 The reviewer agent of `principles` runs no command that writes, and widening it for
-this one caller was rejected. So a reviewer that may not run the script is given its
-latest output verbatim, with the command that produced it.
+this one caller was rejected. So a reviewer that may not run the criteria's commands is
+given their latest output verbatim, with the commands that produced it.
 
-## Why the review is independent and bounded
+## Why the review is independent, and what ends it
 
 A builder that reviews its own work reviews the evidence it chose. An independent
 reviewer, in a context of its own, does not share that blind spot. The skill names the
@@ -91,17 +100,28 @@ fresh context with the principles skills, then a fresh context with the intent a
 so that `workflow` still works when it is installed without `principles`. Every one of
 them checks the change against the plan's acceptance criteria.
 
-Reviewers were rarely wrong, but findings kept arriving after the first round, so review
-is not an oracle that converges on its own. Rounds are bounded, at three unless the
-repository says otherwise, and a serious finding still open after the last one goes to
-the user. It is never accepted silently. Within a round, the reviewer's findings of its
-own are limited to three, so that unmet criteria and problems of the code do not crowd
-each other out. A commit of a move on a concept that changes an assertion or a behaviour
+Most of what a later review found, the fixes of the one before had brought in. So the
+fixes are what is read again, and not the whole change, and the review ends when a reading
+of them finds no wrong behaviour. A limit of three rounds stood here before. It ended a
+review by a count, with the last fix unread, and it let a wrong answer through that was
+known and written down. When a second reading of fixes still finds a wrong behaviour, a
+third mend is the wrong bet: that part of the change is taken out, or its design decided
+again, and what replaces it is read like any fix. A
+serious finding that stays open goes to the user, and is never accepted silently. In
+one review, the reviewer's findings of its own are limited to three, so that unmet
+criteria and problems of the code do not crowd each other out. A commit of a move on a concept that changes an assertion or a behaviour
 is a finding over and above those three, since the larger diff was approved on the
 promise that it would not.
 
-The builder does not review its own diff before step 5: that would be one review too
-many per plan.
+The builder does not review its own diff before step 5, but for one thing: before each
+commit it looks for what the project already decides elsewhere. Agents were seen to write
+such a second place with the first one on their screen, and that one sentence, tried on
+small changes in the words that step 4 gives it, had them leave far fewer unseen. It has a
+price: joining two places changes for both, so more of these changes altered something that
+nobody had asked about, and often without a word. So a join that would go beyond the plan
+is told and not made, the independent review stays, and step 8 names what was left in two
+places. Whether the sentence still works late in a
+long session is not known.
 
 ## Why a plan may make a move on a concept
 
@@ -184,8 +204,9 @@ still refuse it.
 
 When several plans are approved to run one after another, only the next is drafted
 while one is built. A plan drafted far ahead has to be checked again each time an
-earlier one lands, and those checks cost more than drafting late. A minor finding of the
-last round becomes a step of the next plan rather than the cause of another round.
+earlier one lands, and those checks cost more than drafting late. A minor finding still
+open after the review, but for a wrong behaviour, becomes a step of the next plan rather
+than the cause of another review.
 
 ## Why an agent given a task does only that task
 

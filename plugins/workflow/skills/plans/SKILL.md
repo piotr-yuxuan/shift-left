@@ -42,13 +42,13 @@ that `AGENTS.md` gives.
 - Name code by its symbol, such as a function, a type or a test; give a line number
   only where no symbol names the place. Take no count at the base: the next merge
   makes both stale.
-- The acceptance criteria are a script beside the plan, `NNN-checks.sh`, run by its
-  path from the worktree's root: each check exits non-zero and names itself when the
-  plan is not met, and the plan lists the checks in one line each. Behaviour is
-  checked by tests that the steps name, which the script runs by name; the
-  repository's checks stay outside it. A criterion that no command can check is
-  listed as manual, with why. A plan drafted without a script keeps its criteria as
-  written, in the script's stead.
+- The acceptance criteria are a list in the plan; no script is written for them.
+  Behaviour is checked by tests that the steps name, and anything else by one command
+  with the output that it should give. A criterion that no command can check is listed
+  as manual, with why. Wording and counts of lines need none. A comparison of the base
+  and the tip over many inputs belongs to the repository, and serves every plan. A plan
+  drafted with a script, `NNN-checks.sh`, keeps it as its criteria: it goes wherever the
+  plan goes, and runs from the worktree's root.
 - A plan may make one move on a concept whose code its change edits, when that
   concept does its job worse than what the move gives: retire it into another,
   existing or added, split it, or another move that `principles:concept-design`
@@ -63,14 +63,16 @@ that `AGENTS.md` gives.
 ## 2. Approval
 
 The user approves the plan before it is built. A substantial plan is first checked by
-independent critics, then revised: two, one per lens, when it changes behaviour or a
-contract, else one with both lenses. The *evidence* lens checks each claim about the
+independent critics, once, then revised: two, one per lens, when it changes behaviour or
+a contract, else one with both lenses. The *evidence* lens checks each claim about the
 code at the base, each list in the plan for completeness, and that the steps pass the
 checks in their order; the *design* lens, that the plan does its goal and no more,
 save a move on a concept that meets every condition of step 1, which the lens checks
 one by one (a single move, on a concept whose code the change edits and that does its
 job worse, declared in a decision); that each decision holds against the principles
-and the repository's rules; and that each check would fail were the plan not met.
+and the repository's rules; and that each criterion would fail were the plan not met.
+Wording and counts of lines are no findings. What the revision leaves uncertain is a
+question to the user, and does not go to the critics again.
 
 ## 3. Worktree
 
@@ -82,16 +84,20 @@ Before any edit, in the worktree, `git rev-parse --show-toplevel` prints the wor
 and `git branch --show-current` prints `NNN-slug`.
 
 If `git check-ignore -q docs/work/plans/NNN-slug.<ext>` fails in the primary checkout,
-git tracks plans: move the plan and its script into the worktree and commit them, as
-the first commit of the branch, since an untracked copy left there would stop the
-merge of step 9. An untracked plan stays in the primary checkout, with its notes and
-its script.
+git tracks plans: move the plan into the worktree and commit it, as the first commit of
+the branch, since an untracked copy left there would stop the merge of step 9. An
+untracked plan stays in the primary checkout, with its notes.
 
 ## 4. Implement
 
 Only in the worktree. Small, well-contained commits, each passing the repository's
 checks:
 
+- Before you commit, read your change once more for one thing: a type, a function, a
+  list, a rule or a constant that decides what the project already decides elsewhere.
+  Most likely you have seen the first one in this session, or written it yourself. Look
+  for it by what it does, not by its name. Join the two, or say in your last message
+  where both lie and why there are two. Where the join would go beyond the plan, say it.
 - Stage only the paths you changed.
 - The title is in sentence case and the imperative, 50 characters at most.
 - The body is optional, its lines 72 characters at most. It says only what would be
@@ -109,13 +115,13 @@ checks:
   records keep theirs, and so does a name read outside the repository, such as an
   option or a field of a format, unless a decision says how it changes.
 
-Run the checks in full, and `NNN-checks.sh`, before step 5 and after each fix; keep
-the script's latest output, with its command.
+Run the checks in full, and the command of each criterion, before step 5 and after each
+fix; keep the latest output of these commands, with the commands.
 
 ## 5. Review
 
-An independent review of the diff `git diff main...HEAD`, the plan and its script
-left out of it where git tracks them:
+An independent review of the diff `git diff main...HEAD`, the plan left out of it where
+git tracks it:
 
 - in Claude Code, the agent `principles:principles-reviewer`, whose requirements lens
   a plan with acceptance criteria turns on;
@@ -125,39 +131,44 @@ left out of it where git tracks them:
 
 Whoever reviews is given the base, the intent and the plan's decisions, steps,
 acceptance criteria and what it leaves out, and opens the rest of the plan only where
-a finding depends on it. It runs `NNN-checks.sh` once at the tip, a failing check
-being a finding; a reviewer that may not run commands that write is given its latest
-output verbatim, with its command.
+a finding depends on it. It runs the command of each criterion once at the tip, a
+failing one being a finding; a reviewer that may not run commands that write is given
+their latest output verbatim, with the commands.
 
 Whoever reviews also checks the change against each acceptance criterion of the plan,
 with at most three findings of its own. It reads each commit of a declared move on a
 concept on its own, with `git log -p main..HEAD`, and checks that it changes no
-assertion and no behaviour; a breach is a finding over and above its three. Fix the
-blocking and major findings; each fix is reviewed again. At most three rounds, unless
-`AGENTS.md` says otherwise. A serious finding, one that blocks, or shows a defect or
-an unmet criterion, still open after the last round goes to the user at step 8: never
-accept one silently.
+assertion and no behaviour; a breach is a finding over and above its three.
+
+Fix the blocking and major findings, then have the fixes reviewed, and only them: the
+diff since the last review, with the finding that each fix answers. Repeat while such a
+review finds a wrong behaviour; no number of rounds is set. When the second one still
+does, stop mending: take out the part of the change that goes wrong, or decide its
+design again, have that reviewed as a fix is, and say so at step 8. A finding on words,
+a count or the form of a test needs no other review. Never merge a wrong behaviour that
+the change brings in and that you know of, unless the user says so. Any other serious
+finding still open, one that blocks, or shows a defect or an unmet criterion, goes to
+the user at step 8: never accept one silently.
 
 ## 6. Catch up
 
 If `main` moved since the branch began, run `git merge --no-edit main` in the
-worktree, then the checks and `NNN-checks.sh` again.
+worktree, then the checks and the commands of the criteria again.
 
 ## 7. Record
 
 Append implementation notes to the plan: what each step did, with its commits;
 decisions and rejected alternatives; deviations; test results; what was surprising or
 undocumented; limitations; follow-ups. Once the user confirms the merge at step 8,
-and right before it, move the plan and its script to `docs/work/changelog/`: by
-`git mv` and a commit in the worktree when git tracks them, else by `mv` in the
-primary checkout.
+and right before it, move the plan to `docs/work/changelog/`: by `git mv` and a commit
+in the worktree when git tracks it, else by `mv` in the primary checkout.
 
 ## 8. Pre-merge summary
 
 Tell the user what changed and why; the assumptions; the trade-offs and the
-alternatives not taken; the tests run and their results; the limitations; the move on
-a concept, if any, with its commits; the manual checks the user should make. Then
-wait for the user's word.
+alternatives not taken; the tests run and their results; the limitations; what is left
+in two places, and why; the move on a concept, if any, with its commits; the manual
+checks the user should make. Then wait for the user's word.
 
 ## 9. Merge
 
@@ -178,6 +189,5 @@ When the user approves several plans to be built one after another:
   that behaviour, and the plan is revised to what the probe found.
 - A revision that changes a decision or a criterion goes back to the user, as at
   step 2.
-- A minor finding of the last round becomes a step of the next plan, recorded at
-  step 7, rather than the cause of another round; with no next plan, it is a
-  follow-up of step 7.
+- A minor finding still open after the review, but for a wrong behaviour, becomes a step
+  of the next plan, recorded at step 7; with no next plan, it is a follow-up of step 7.

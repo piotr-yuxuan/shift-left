@@ -84,20 +84,14 @@ In a second terminal, in `~/practice-plans`, let us look:
 ls docs/work/plans/
 ```
 
-Two files: `001-<slug>.md` and `001-checks.sh`, where `<slug>` is a few words that the
-agent chose, such as `001-add-bonjour.md`. We note that name: below, we write it
+One file: `001-<slug>.md`, where `<slug>` is a few words that the agent chose, such as `001-add-bonjour.md`. We note that name: below, we write it
 `001-slug`, and we replace it with ours.
 
 We open the plan. Notice its parts: a status, the goal, the decisions, the steps, the
 acceptance criteria, and what it leaves out.
 
-The script holds the acceptance criteria. Nothing is built yet, so it fails:
-
-```bash
-bash docs/work/plans/001-checks.sh; echo "status $?"
-```
-
-It names the check that is not met, and the status is not 0.
+Among the acceptance criteria, one is about our new line: a command, with the output that
+it should give. Nothing is built yet, so we run it and see that it does not give it.
 
 ## Approve the plan
 
@@ -125,7 +119,7 @@ git diff --stat
 
 ## Let it build and review
 
-The agent commits in the worktree, runs the checks and the script, has the change
+The agent commits in the worktree, runs the checks and the criteria, has the change
 reviewed by an independent reviewer, and appends its notes to the plan. When it is done,
 it gives us a summary: what changed and why, the assumptions, the tests and their
 results, the limitations, and the manual checks to make. Then it waits.
@@ -152,8 +146,7 @@ In Claude Code:
 
 > Merge it.
 
-The agent moves the plan and its script to `docs/work/changelog/`, merges the branch,
-and removes the worktree and the branch. Let us check each of these:
+The agent moves the plan to `docs/work/changelog/`, merges the branch, and removes the worktree and the branch. Let us check each of these:
 
 ```bash
 git log --graph --oneline
@@ -173,7 +166,7 @@ ls docs/work/changelog/
 cat greeting.txt
 ```
 
-`001-slug.md` and `001-checks.sh`, then `Hello` and `Bonjour`.
+`001-slug.md`, then `Hello` and `Bonjour`.
 
 We open `docs/work/changelog/001-slug.md`. Notice the implementation notes at the end:
 what each step did, with its commits, and the test results.
