@@ -77,6 +77,9 @@ checks are <commands>; the extra steps are <only what is specific here>.
 - The extra steps are what this repository asks that the skill does not: a row to add to
   an index, a version to keep in step, a file to classify. Leave out anything the skill
   already does. With none, write that there are none.
+- A limit on the rounds of a review, or a script of checks for each plan, was asked by
+  earlier versions of the skill. Take such a line out: where the repository and the skill
+  differ, the repository's own rule holds.
 
 If the repository also has a `CLAUDE.md`, put the section there: Claude Code reads
 `AGENTS.md` only where no `CLAUDE.md` exists in the working directory or above it, as

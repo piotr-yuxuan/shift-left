@@ -20,8 +20,9 @@ acceptance criteria as a list, and waits.
   They are written to stand alone; the context and the evidence are in a section of
   their own.
 - To see that a criterion bites, run its command from the root of the primary checkout
-  before the work starts. It should not give the output that the plan names, since
-  nothing is built yet. A criterion that passes already proves nothing: ask for another.
+  before the work starts. One that is about what the change brings should fail, since
+  nothing is built yet. One that says that something still holds, such as the
+  repository's checks, passes before and after.
 - For a substantial plan, the agent has independent critics check it, once, before it
   asks you: two when the plan changes behaviour or a contract, one otherwise. If it judged
   the plan too small for them and you want them, ask for them.
@@ -57,8 +58,8 @@ and the manual checks to make. Then it waits.
 
 - Look for findings of the review that are still open. A serious one is never accepted
   silently: the summary names it, and whether to merge with it is your decision. No
-  number of rounds ends the review, so the summary also names a fix that was taken out
-  because it could not be made right.
+  number of rounds ends the review, so the summary also names what was taken out, or
+  designed again, because two fixes had not made it right.
 
 ## Confirm the merge, or hold it
 

@@ -90,8 +90,8 @@ One file: `001-<slug>.md`, where `<slug>` is a few words that the agent chose, s
 We open the plan. Notice its parts: a status, the goal, the decisions, the steps, the
 acceptance criteria, and what it leaves out.
 
-Each acceptance criterion is a command with the output that it should give. Nothing is
-built yet, so we run one and see that it does not give it.
+Among the acceptance criteria, one is about our new line: a command, with the output that
+it should give. Nothing is built yet, so we run it and see that it does not give it.
 
 ## Approve the plan
 

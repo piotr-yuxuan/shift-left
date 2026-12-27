@@ -7,7 +7,7 @@ skill or an agent of a plugin as `<plugin>:<name>` between backticks, and each n
 repository: a skill, `plugins/<plugin>/skills/<name>/SKILL.md`, or an agent,
 `plugins/<plugin>/agents/<name>.md`, so that a rename leaves no name that leads nowhere. Among them
 is `workflow:plans`, which the file is to name. The file has at most 77 lines, and the
-skill `plans` at most 191. The first limit is the length of the file when plan 032 took the rules on
+skill `plans` at most 193. The first limit is the length of the file when plan 032 took the rules on
 two plugins out of it, on 2026-12-27, and the second that of `plans` when plan 033 changed what ends
 a review and added a rule on what the project already decides, that same day, so that any further
 line is a decision.
@@ -64,7 +64,7 @@ class SharedRules(unittest.TestCase):
         self.assertLessEqual(len(TEXT.splitlines()), 77)
 
     def test_the_skill_that_the_file_is_to_name_keeps_within_its_length(self):
-        self.assertLessEqual(len(PLANS.splitlines()), 191)
+        self.assertLessEqual(len(PLANS.splitlines()), 193)
 
     def test_the_file_holds_a_phrase_of_each_rule_that_it_is_to_hold(self):
         text = " ".join(TEXT.split())
@@ -123,6 +123,8 @@ class SkillContents(unittest.TestCase):
             "Whoever reviews also checks the change against each acceptance criterion",
             "The acceptance criteria are a list in the plan",
             "drafted with a script, `NNN-checks.sh`, keeps it as its criteria",
+            "wherever the plan goes, and runs from the worktree's root",
+            "A comparison of the base and the tip over many inputs belongs to the repository",
             "about 400 lines",
             "listed as manual",
             "The *evidence* lens",
@@ -134,17 +136,21 @@ class SkillContents(unittest.TestCase):
             "Take no count at the base",
             "else one with both lenses",
             "decides what the project already decides elsewhere",
+            "Where the join would go beyond the plan, say it",
             "what is left in two places",
             "given their latest output verbatim",
             "after each fix",
             "have the fixes reviewed, and only them",
             "no number of rounds is set",
             "When the second one still does, stop mending",
+            "take out the part of the change that goes wrong, or decide its design again",
+            "have that reviewed as a fix is",
+            "A finding on words, a count or the form of a test needs no other review",
             "Never merge a wrong behaviour",
             "Chains of plans",
             "Draft only the next plan",
             "goes back to the user",
-            "becomes a step of the next plan",
+            "but for a wrong behaviour, becomes a step of the next plan",
             "a probe observes",
             "one move on a concept whose code its change edits",
             "save a move on a concept that meets every condition of step 1",

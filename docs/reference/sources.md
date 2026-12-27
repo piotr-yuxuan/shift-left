@@ -150,7 +150,7 @@ O'Reilly Media, [oreilly.com/library/view/tidy-first/9781098151232](https://www.
 ## Evidence of shift-left's own
 
 Several rules of `workflow:plans`, among them the critics of step 2, the short plans and
-the bound on rounds of review, rest on the owner's measurements of plans and reviews in
+what ends a review, rest on the owner's measurements of plans and reviews in
 shift-left and in other repositories. The move on a concept rests on the owner's
 conviction that fewer and sharper concepts make every later change cheaper, as
 [About `workflow:plans`](../explanation/workflow-plans.md) says; research that the owner

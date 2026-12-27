@@ -104,8 +104,9 @@ Most of what a later review found, the fixes of the one before had brought in. S
 fixes are what is read again, and not the whole change, and the review ends when a reading
 of them finds no wrong behaviour. A limit of three rounds stood here before. It ended a
 review by a count, with the last fix unread, and it let a wrong answer through that was
-known and written down. When a second reading of fixes still finds a wrong behaviour, the
-design is at fault more often than the mend, so the fix is taken out or decided again. A
+known and written down. When a second reading of fixes still finds a wrong behaviour, a
+third mend is the wrong bet: that part of the change is taken out, or its design decided
+again, and what replaces it is read like any fix. A
 serious finding that stays open goes to the user, and is never accepted silently. In
 one review, the reviewer's findings of its own are limited to three, so that unmet
 criteria and problems of the code do not crowd each other out. A commit of a move on a concept that changes an assertion or a behaviour
@@ -117,8 +118,9 @@ commit it looks for what the project already decides elsewhere. Agents were seen
 such a second place with the first one on their screen, and that one sentence, tried on
 small changes in the words that step 4 gives it, had them leave far fewer unseen. It has a
 price: joining two places changes for both, so more of these changes altered something that
-nobody had asked about, and often without a word. The independent review stays for that,
-and step 8 names what was left in two places. Whether the sentence still works late in a
+nobody had asked about, and often without a word. So a join that would go beyond the plan
+is told and not made, the independent review stays, and step 8 names what was left in two
+places. Whether the sentence still works late in a
 long session is not known.
 
 ## Why a plan may make a move on a concept

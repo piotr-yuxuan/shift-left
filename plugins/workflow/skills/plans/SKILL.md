@@ -43,11 +43,12 @@ that `AGENTS.md` gives.
   only where no symbol names the place. Take no count at the base: the next merge
   makes both stale.
 - The acceptance criteria are a list in the plan; no script is written for them.
-  Behaviour is checked by tests that the steps name, and anything else, but for wording
-  and counts of lines, by one command with the output that it should give. A criterion
-  that no command can check is listed as manual, with why. A comparison of the base and
-  the tip over many inputs belongs to the repository, and serves every plan. A plan
-  drafted with a script, `NNN-checks.sh`, keeps it as its criteria, beside the plan.
+  Behaviour is checked by tests that the steps name, and anything else by one command
+  with the output that it should give; one that no command can check is listed as
+  manual, with why. Wording and counts of lines are no criteria. A comparison of the
+  base and the tip over many inputs belongs to the repository, and serves every plan. A
+  plan drafted with a script, `NNN-checks.sh`, keeps it as its criteria: it goes
+  wherever the plan goes, and runs from the worktree's root.
 - A plan may make one move on a concept whose code its change edits, when that
   concept does its job worse than what the move gives: retire it into another,
   existing or added, split it, or another move that `principles:concept-design`
@@ -96,7 +97,7 @@ checks:
   list, a rule or a constant that decides what the project already decides elsewhere.
   Most likely you have seen the first one in this session, or written it yourself. Look
   for it by what it does, not by its name. Join the two, or say in your last message
-  where both lie and why there are two.
+  where both lie and why there are two. Where the join would go beyond the plan, say it.
 - Stage only the paths you changed.
 - The title is in sentence case and the imperative, 50 characters at most.
 - The body is optional, its lines 72 characters at most. It says only what would be
@@ -142,11 +143,12 @@ assertion and no behaviour; a breach is a finding over and above its three.
 Fix the blocking and major findings, then have the fixes reviewed, and only them: the
 diff since the last review, with the finding that each fix answers. Repeat while such a
 review finds a wrong behaviour; no number of rounds is set. When the second one still
-does, stop mending: take that fix out, or decide its design again, and say so at step 8.
-A finding on words, a count or the form of a test needs no other review. Never merge a
-wrong behaviour that the change brings in and that you know of, unless the user says so.
-Any other serious finding still open, one that blocks, or shows a defect or an unmet
-criterion, goes to the user at step 8: never accept one silently.
+does, stop mending: take out the part of the change that goes wrong, or decide its
+design again, have that reviewed as a fix is, and say so at step 8. A finding on words,
+a count or the form of a test needs no other review. Never merge a wrong behaviour that
+the change brings in and that you know of, unless the user says so. Any other serious
+finding still open, one that blocks, or shows a defect or an unmet criterion, goes to
+the user at step 8: never accept one silently.
 
 ## 6. Catch up
 
@@ -187,5 +189,5 @@ When the user approves several plans to be built one after another:
   that behaviour, and the plan is revised to what the probe found.
 - A revision that changes a decision or a criterion goes back to the user, as at
   step 2.
-- A minor finding still open after the review becomes a step of the next plan, recorded
-  at step 7; with no next plan, it is a follow-up of step 7.
+- A minor finding still open after the review, but for a wrong behaviour, becomes a step
+  of the next plan, recorded at step 7; with no next plan, it is a follow-up of step 7.

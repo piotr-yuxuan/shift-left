@@ -97,8 +97,8 @@ They are a list in the plan. No script is written for them.
 - Wording and counts of lines are no criteria.
 - A comparison of the program at the base and at the tip over many inputs belongs to the
   repository, and serves every plan.
-- A plan drafted with a script, `NNN-checks.sh`, keeps it as its criteria, beside the
-  plan wherever the plan goes.
+- A plan drafted with a script, `NNN-checks.sh`, keeps it as its criteria. The script
+  goes wherever the plan goes, and runs from the worktree's root.
 
 ## Critics
 
@@ -136,7 +136,8 @@ and `git branch --show-current` prints `NNN-slug`.
 
 - Before a commit, the change is read once more for a type, a function, a list, a rule or
   a constant that decides what the project already decides elsewhere. The two are joined,
-  or the last message says where both lie and why there are two.
+  or the last message says where both lie and why there are two, as it does where the join
+  would go beyond the plan.
 - Each commit passes the repository's checks.
 - Only the paths that changed are staged.
 - The title is in sentence case and the imperative, 50 characters at most.
@@ -183,8 +184,8 @@ criterion. The latest output of these commands is kept, with the commands.
 |---|---|
 | No wrong behaviour | The review ends |
 | A wrong behaviour, the first time | It is fixed, and the fix is reviewed |
-| A wrong behaviour, the second time | The fix is taken out, or its design decided again, and the user is told at step 8 |
-| Words, a commit title, a count or the form of a test | It is fixed without another review |
+| A wrong behaviour, the second time | The part of the change that goes wrong is taken out, or its design decided again. That is reviewed as a fix is, and the user is told at step 8 |
+| Words, a count or the form of a test | It is fixed without another review |
 
 - A wrong behaviour that the change brings in and that is known is never merged, unless
   the user says so.
@@ -234,8 +235,8 @@ When the user approves several plans to be built one after another:
 - A plan that rests on behaviour not yet observed is preceded by a probe that observes
   it, and is revised to what the probe found.
 - A revision that changes a decision or a criterion goes back to the user, as at step 2.
-- A minor finding still open after the review becomes a step of the next plan, recorded at
-  step 7. With no next plan, it is a follow-up of step 7.
+- A minor finding still open after the review, but for a wrong behaviour, becomes a step
+  of the next plan, recorded at step 7. With no next plan, it is a follow-up of step 7.
 
 ## See also
 
