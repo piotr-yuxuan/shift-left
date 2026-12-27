@@ -117,26 +117,6 @@ O'Reilly Media, [oreilly.com/library/view/tidy-first/9781098151232](https://www.
   allows one per plan, on a concept whose code the change edits, declared in a decision
   that the user approves.
 
-## `learning`: `learning-mode`
-
-`learning-mode` was written from the owner's own rules and cites no source. The
-techniques it uses have research behind them: these works are where a reader can check
-them, not where the skill came from.
-
-| Technique, and where `learning-mode` uses it | Work |
-|---|---|
-| A worked example before practice, step 3 | John Sweller and Graham A. Cooper, "The Use of Worked Examples as a Substitute for Problem Solving in Learning Algebra", *Cognition and Instruction* 2(1), 1985, [doi:10.1207/s1532690xci0201_3](https://doi.org/10.1207/s1532690xci0201_3) |
-| Fading, from a worked example to an independent task, step 7 | Alexander Renkl and Robert K. Atkinson, "Structuring the Transition From Example Study to Problem Solving in Cognitive Skill Acquisition: A Cognitive Load Perspective", *Educational Psychologist* 38(1), 2003, [doi:10.1207/S15326985EP3801_3](https://doi.org/10.1207/S15326985EP3801_3) |
-| Self-explanation questions, step 4 | Michelene T. H. Chi, Nicholas De Leeuw, Mei-Hung Chiu and Christian Lavancher, "Eliciting Self-Explanations Improves Understanding", *Cognitive Science* 18(3), 1994, [doi:10.1207/s15516709cog1803_3](https://doi.org/10.1207/s15516709cog1803_3) |
-| Help given least first, and reduced as performance improves, steps 6 and 7 | David Wood, Jerome S. Bruner and Gail Ross, "The Role of Tutoring in Problem Solving", *Journal of Child Psychology and Psychiatry* 17(2), 1976, [doi:10.1111/j.1469-7610.1976.tb00381.x](https://doi.org/10.1111/j.1469-7610.1976.tb00381.x) |
-| Cognitive debt, which the skill sets out to reduce | Nataliya Kosmyna and others, "Your Brain on ChatGPT: Accumulation of Cognitive Debt when Using an AI Assistant for Essay Writing Task", 2025, [arXiv:2506.08872](https://arxiv.org/abs/2506.08872) |
-
-- Departs: the skill gives cognitive debt its own definition, the gap between an
-  assistant's output and what the user can understand, handle and recreate alone. The
-  paper, a study of 54 participants writing essays, found weaker brain connectivity and
-  poorer recall of their own essays among those who wrote with a language model, and
-  names that cost cognitive debt in its title.
-
 ## Commit messages
 
 **Tim Pope, "A Note About Git Commit Messages", 2008.**
@@ -176,6 +156,5 @@ conviction that fewer and sharper concepts make every later change cheaper, as
 [About `workflow:plans`](../explanation/workflow-plans.md) says; research that the owner
 made in November 2026 shaped its bounds, small diffs and a consolidation that is a
 reviewable change of its own, and found concept design its closest relative, with thin
-evidence. Neither the measurements nor the research is published. `learning-mode` was
-written from the owner's own rules and names no source. What was observed of each
-client is recorded in [`docs/harness-facts.md`](../harness-facts.md).
+evidence. Neither the measurements nor the research is published. What was observed of
+each client is recorded in [`docs/harness-facts.md`](../harness-facts.md).

@@ -14,8 +14,6 @@ Reply in the language that the user writes in; in French, address the user as
 # Skills
 
 - In a repository whose instructions name `workflow:plans`, follow that skill.
-- `learning:learning-mode` is for the user alone to invoke: `/learning:learning-mode`
-  in Claude Code, `$learning:learning-mode` in Codex. Never load it otherwise.
 - Before writing, refactoring, debugging, reviewing or testing code, load
   `principles:programming-principles` and `principles:karpathy-guidelines`, and apply
   both. Open a principle's guide whenever a design decision depends on it.
@@ -40,10 +38,6 @@ Always in force, even without the principles skills:
   the implementation. A test that needs a git repository or a home directory makes its
   own, so that none reads or writes the user's: no global or system git configuration,
   the identity `tests@example.invalid` passed by environment, a scratch `HOME`.
-
-In Claude Code, the hook of `quality-ratchet` runs Ruff on every edited Python file
-and reports only the problems that the change introduced, compared with HEAD. Treat
-its report as a failing check: fix the cause. If a finding must stay, say why.
 
 Before presenting a change of more than about 50 changed lines, or when asked for a
 review, have it reviewed independently with the base commit and the intent: in
@@ -72,8 +66,7 @@ licence. Headings in sentence case.
 - Never change the user's configuration (`~/.claude`, `~/.codex`, `~/.agents`,
   `~/.config/Code`) unless the user asks for it in the session.
 - A destructive or irreversible command needs the user's explicit confirmation first.
-- Ask only clarifying questions that the repository cannot answer; the practice
-  questions of `learning:learning-mode` are not clarifying questions.
+- Ask only clarifying questions that the repository cannot answer.
 - When the goal would need several consequential assumptions, stop and ask instead.
 
 To try a command that changes a configuration, use a scratch one, as below for Claude

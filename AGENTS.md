@@ -53,31 +53,28 @@ try it, use a scratch `HOME`, `CODEX_HOME` and `CLAUDE_CONFIG_DIR`.
   marketplace.
 - Hooks fail open. A hook that crashes or lacks a tool never blocks work. A guard
   before a tool call denies only by an explicit decision, and its command turns every
-  other failure, a missing script included, into "allow". Every hook has a timeout
-  that covers its worst case; the Python hook of `quality-ratchet` is the one recorded
-  exception: its timeout of 90 seconds is below its worst case.
+  other failure, a missing script included, into "allow". Every hook has a timeout that
+  covers its worst case.
 - Portable core, client adapters. A remedy has a core that needs no particular
   client: a script with a decision function free of I/O and a contract on the command
   line, and a skill that says when to run it. A hook, an agent definition or a
   workflow is an adapter around the core, and it is the stronger enforcement where a
   client offers one. A client gets an adapter only once the owner uses it, and each
   adapter is tested through the documented contract of its client.
-- The files of one client stay where that client reads them, and they are not private
-  to it. Claude Code's are `.claude-plugin/`, `agents/` and `hooks/`, and other clients
-  are documented to read `agents/` and `hooks/hooks.json` too, one of them after every
-  tool call: the README has the table. So a hook kept in `hooks/hooks.json` checks the
-  name of the tool and the shape of its input itself, exits 0 on an event that it does
-  not recognise, and has a test that feeds it such events. What the Python hook of
-  `quality-ratchet` does with such an event is recorded with its date in
-  `docs/harness-facts.md`, under VS Code. A client with a namespace directory
-  gets its own files there, such as `com.github.copilot/`, and only on the owner's
-  word. Codex documents none: its data go under `extensions.com.openai` of the root
-  manifest, and its hook files stay at the root of the plugin. A plugin that has both
-  a root manifest and a hook therefore either tests that hook against the event that
-  Codex documents, or declares its hooks under `extensions.com.openai`, which replaces
-  the discovery of `hooks/hooks.json`, as `docs/harness-facts.md` records of the page
-  of Codex. Every adapter is tested through the documented contract of its client, as
-  a hook is.
+- The files of one client stay where that client reads them, and they are not private to
+  it. Claude Code's are `.claude-plugin/`, `agents/` and `hooks/`, and other clients are
+  documented to read `agents/` and `hooks/hooks.json` too, one of them after every tool
+  call, as `docs/harness-facts.md` records under VS Code. So a hook kept in
+  `hooks/hooks.json` checks the name of the tool and the shape of its input itself,
+  exits 0 on an event that it does not recognize, and has a test that feeds it such
+  events. A client with a namespace directory gets its own files there, such as
+  `com.github.copilot/`, and only on the owner's word. Codex documents none: its data go
+  under `extensions.com.openai` of the root manifest, and its hook files stay at the
+  root of the plugin. A plugin that has both a root manifest and a hook therefore either
+  tests that hook against the event that Codex documents, or declares its hooks under
+  `extensions.com.openai`, which replaces the discovery of `hooks/hooks.json`, as
+  `docs/harness-facts.md` records of the page of Codex. Every adapter is tested through
+  the documented contract of its client, as a hook is.
 
 ## Layout
 
@@ -136,11 +133,8 @@ Manifests; each command must exit 0:
 ```
 "$C" plugin validate .
 "$C" plugin validate plugins/principles
-"$C" plugin validate plugins/quality-ratchet
 "$C" plugin validate plugins/coordinator
 "$C" plugin validate plugins/workflow
-"$C" plugin validate plugins/learning
-"$C" plugin validate plugins/code-index
 ```
 
 Self-containment of the plugins. The first command prints nothing; the second prints
@@ -191,5 +185,5 @@ were written.
 
 Do not change the configuration to get past it. Say what was blocked and stop. The
 owner disables the plugin, for example
-`claude plugin disable quality-ratchet@shift-left`, and enables it again once the
+`claude plugin disable <plugin>@shift-left`, and enables it again once the
 cause is fixed.

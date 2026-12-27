@@ -10,8 +10,8 @@ instead. The [reference](../reference/workflow-plans.md) describes the rules the
 shift-left began from one question: with a coding agent, much of the time of a change
 went into rounds of review and fixes after the first implementation, so what would move
 that quality to the moment the code is first written, at a lower total cost and to the
-same bar? Several of the answers concern the code, and live in the plugins
-`principles` and `quality-ratchet`. The others concern the process around the code:
+same bar? Several of the answers concern the code, and live in the plugin
+`principles`. The others concern the process around the code:
 what is decided before the work, who decides it, what evidence counts, and when a
 review stops. Those are this skill.
 
