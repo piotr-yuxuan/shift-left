@@ -6,24 +6,20 @@ applies: the file starts with the three lines `---`, `applyTo: "**"` and `---`. 
 skill or an agent of a plugin as `<plugin>:<name>` between backticks, and each name is one of this
 repository: a skill, `plugins/<plugin>/skills/<name>/SKILL.md`, or an agent,
 `plugins/<plugin>/agents/<name>.md`, so that a rename leaves no name that leads nowhere. Among them
-are `workflow:plans` and `learning:learning-mode`, which the file is to name. The file has at most
-84 lines; of those two skills, the first has at most 183 lines and the second at most 170. The
-first limit is the length of the file when plan 023 changed its rules, on 2026-11-22, and the
-second that of `plans` when plan 026 added its rules on a move on a concept, on 2026-11-23, so
-that any further line is a decision.
+is `workflow:plans`, which the file is to name. The file has at most 77 lines, the skill `plans` at
+most 183 and the skill `learning-mode` at most 170. The first limit is the length of the file when
+plan 032 took the rules on two plugins out of it, on 2026-12-27, and the second that of `plans` when
+plan 026 added its rules on a move on a concept, on 2026-11-23, so that any further line is a
+decision.
 
 Those decisions also put rules in the file, and a cut made to keep it within its length must drop
 none unseen. Each of these is found by a phrase of it, in the text read with every run of blanks
 as one space, since a phrase may wrap: the precedence of a repository's instructions; the skills
-and the agent of `principles` and the hook of Claude Code; the rules on tests, on commits and on
-writing; the invariants; `C` and the scratch configurations; since plan 023, that step 5 of
-`workflow:plans` is the independent review of a plan. The rule on the primary checkout
+and the agent of `principles`; the rules on tests, on commits and on writing; the invariants; `C`
+and the scratch configurations; since plan 023, that step 5 of `workflow:plans` is the independent
+review of a plan. The rule on the primary checkout
 binds only a repository whose instructions name `workflow:plans`: the list item that holds
 `primary checkout` begins with those words.
-
-Only the user invokes `learning:learning-mode`: a list item says that it "is for the user alone to
-invoke" and "Never load it otherwise", and where the file says to load or loads that skill by
-name, the word before is "never".
 
 The same decisions fix what the two skills hold, so that a cut made to keep either within its
 length drops nothing unseen; both are read as the file is, with every run of blanks as one space.
@@ -56,7 +52,7 @@ class SharedRules(unittest.TestCase):
 
     def test_each_name_of_a_plugin_and_a_component_is_a_skill_or_an_agent_of_this_repository(self):
         names = set(NAMED.findall(TEXT))
-        self.assertLessEqual({("workflow", "plans"), ("learning", "learning-mode")}, names)
+        self.assertIn(("workflow", "plans"), names)
         for plugin, name in sorted(names):
             with self.subTest(name=f"{plugin}:{name}"):
                 directory = ROOT / "plugins" / plugin
@@ -67,7 +63,7 @@ class SharedRules(unittest.TestCase):
                 )
 
     def test_the_file_keeps_within_its_length(self):
-        self.assertLessEqual(len(TEXT.splitlines()), 84)
+        self.assertLessEqual(len(TEXT.splitlines()), 77)
 
     def test_each_of_the_two_skills_that_the_file_is_to_name_keeps_within_its_length(self):
         for plugin, name, limit in (("workflow", "plans", 183), ("learning", "learning-mode", 170)):
@@ -83,7 +79,6 @@ class SharedRules(unittest.TestCase):
             "`principles:karpathy-guidelines`",
             "documented contract",
             "tests@example.invalid",
-            "quality-ratchet",
             "`principles:principles-reviewer`",
             "50 characters",
             "72 characters",
@@ -94,7 +89,6 @@ class SharedRules(unittest.TestCase):
             "~/.config/Code",
             "destructive",
             "only clarifying questions",
-            "practice questions",
             "assumptions",
             "CLAUDE_CODE_EXECPATH",
             "at the start of each command that uses it",
@@ -113,17 +107,6 @@ class SharedRules(unittest.TestCase):
         for item in holders:
             with self.subTest(item=item):
                 self.assertTrue(item.startswith(scope))
-
-    def test_only_the_user_invokes_learning_mode_and_no_rule_loads_it(self):
-        rule = "`learning:learning-mode` is for the user alone to invoke"
-        items = [" ".join(item.split()) for item in ITEM.findall(TEXT)]
-        holders = [item for item in items if rule in item]
-        self.assertEqual(len(holders), 1, "no single list item keeps the mode for the user")
-        self.assertIn("Never load it otherwise", holders[0])
-        text = " ".join(TEXT.split())
-        for before in re.findall(r"(\S*) loads? `learning:learning-mode`", text, re.IGNORECASE):
-            with self.subTest(before=before):
-                self.assertEqual(before.lower(), "never")
 
 
 class SkillContents(unittest.TestCase):
