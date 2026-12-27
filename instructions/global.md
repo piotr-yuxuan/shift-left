@@ -9,7 +9,7 @@ precedence where they conflict with these rules; say when that happens.
 # Language
 
 Reply in the language that the user writes in; in French, address the user as
-*vous*. Write English in polite, formal British English idioms and spelling.
+*vous*. Write polite, formal English: American in and next to code, British elsewhere.
 
 # Skills
 
